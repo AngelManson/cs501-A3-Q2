@@ -7,7 +7,7 @@
 
 # 2. Screenshot of the Running App
 
-<img width="1080" height="2400" alt="Screenshot_20260224_044908" src="https://github.com/user-attachments/assets/2e8d3b93-2eb8-47b4-8ca9-e10da0eb56f8" />
+<img width="400" height="750" alt="Screenshot_20260224_044908" src="https://github.com/user-attachments/assets/2e8d3b93-2eb8-47b4-8ca9-e10da0eb56f8" />
 
 # 3. Device / Emulator / SDK Version
 
