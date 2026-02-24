@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material3.AssistChip
@@ -70,45 +71,55 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun ProfileHeader(modifier: Modifier = Modifier){
     //do I need an outer box?
-    Box(modifier = modifier //header
+    Box(modifier = Modifier
         .fillMaxWidth()
-        .aspectRatio(1.5f) //or 2
-        .background(Color(0xFFF8BBD0))){
+        .aspectRatio(1.5f)
+    ){
+        Box(modifier = modifier //header
+            .fillMaxWidth()
+//            .size(300.dp)
+            .height(280.dp)
+    //        .aspectRatio(1.5f) //or 2
+            .background(Color(0xFFF8BBD0))
+        )
 
         Box(modifier = Modifier //avatar
-            .align(Alignment.TopStart)
-            .size(130.dp)
-            .offset(y=30.dp, x=10.dp)
+            .align(Alignment.TopCenter)
+            .size(170.dp)
+//            .offset(y=30.dp, x=10.dp)
+            .offset(y=120.dp)
             .clip(CircleShape)
-//            .zIndex(1f) //what is this?
+            .zIndex(2f) //what is this?
             .background(Color(0x94E91E63)),
             contentAlignment = Alignment.Center
         ){
             Icon(imageVector = Icons.Default.AccountCircle,
                 contentDescription = "Profile Picture",
-                modifier = Modifier.size(140.dp),
+                modifier = Modifier.size(160.dp),
                 tint = Color(0xFFFCE4EC)
             )
         }
 
         Card(modifier = Modifier //overlapping card
 //            .fillMaxWidth()
-            .size(width=260.dp, height=230.dp)
-            .align(Alignment.TopEnd)
-            .offset(y=20.dp)
-//            .zIndex(2f)
+//            .size(width=260.dp, height=230.dp)
+            .align(Alignment.TopCenter)
+            .offset(y=220.dp)
+            .zIndex(1f)
+            .fillMaxWidth(),
 //            .background(Color.Transparent)
-            .padding(end=10.dp),
+//            .padding(end=10.dp),
             colors = CardDefaults.cardColors(
                 containerColor = Color(0xFFF69DBB)
             ),
             elevation = CardDefaults.cardElevation(8.dp)
-        ){
-            Column(modifier = Modifier
-                .padding(10.dp)
-                .fillMaxSize(),
+        ) {
+            Column(
+                modifier = Modifier
+                    .padding( top = 40.dp)
+                    .fillMaxSize(),
 //                .background(Color.Transparent),
-                horizontalAlignment = Alignment.Start,
+                horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
                 Text(
@@ -137,8 +148,8 @@ fun ProfileHeader(modifier: Modifier = Modifier){
                 )
 
             }
-        }
 
+        }
     }
 
 }
